@@ -11,8 +11,11 @@ def filter_by_state(executed: List[Dict[str, Any]], state: str = "EXECUTED") -> 
     target_state = state.lower()  # всё приводим к нижнему регистру, один раз
 
     for item in executed:
-        # "state" in item защита от полного отсутвия такого ключа.
-        if "state" in item and item["state"].lower() == target_state:
+        # 1. Достаем статус (если его нет или он пустой - получим пустую строку)
+        state_val = item.get("state", "")
+
+        # 2. Проверяем, что это строка (а не число/NaN) и только потом делаем lower()
+        if isinstance(state_val, str) and state_val.lower() == target_state.lower():
             new_list.append(item)
 
     return new_list
@@ -32,7 +35,7 @@ def filter_by_state(executed: List[Dict[str, Any]], state: str = "EXECUTED") -> 
 
 def sort_by_date(data: list[dict], reverse: bool = True) -> list[dict]:
     """Функция сортировки по дате.
-    Функция sort_by_date, принимает список словарей и необязательный параметр,
+     Принимает список словарей и необязательный параметр,
     задающий порядок сортировки (по умолчанию — убывание). Функция возвращает новый
     список, отсортированный по дате (date)."""
 
