@@ -1,11 +1,21 @@
-def filter_by_currency(transactions: list[dict], currency: str):
+def filter_by_currency(transactions: list[dict], currency: str) -> list[dict]:
     """Принимает на вход список словарей, представляющих транзакции.
-    Возвращает итератор транзакций, где валюта операции == currency.
+    Возвращает список транзакций, где валюта операции == currency.
     """
+    result = []
     for transaction in transactions:
-        if transaction["operationAmount"]["currency"]["code"] == currency:
-            yield transaction
+        # Безопасно достаем код валюты (подходит для JSON и CSV)
+        if "operationAmount" in transaction:
+            # Для JSON
+            tx_currency = transaction["operationAmount"].get("currency", {}).get("code")
+        else:
+            # Для CSV
+            tx_currency = transaction.get("currency_code")
 
+        if tx_currency == currency:
+            result.append(transaction)
+
+    return result
 
 # if __name__ == "__main__":
 #     transactions = [
@@ -51,6 +61,8 @@ def filter_by_currency(transactions: list[dict], currency: str):
 #     print(next(p))   # транзакция id=939719570
 #     print(next(p))   # транзакция id=142264268
 #     # print(next(p))  # StopIteration — USD-транзакции закончились
+
+
 
 
 def transaction_descriptions(transactions: list[dict]):
