@@ -76,3 +76,18 @@ addopts = "--cov=src --cov-report=html --cov-report=term-missing"
 [tool.poetry]
 package-mode = false
 name = "pythonproject-3"
+
+
+[tool.coverage.run]
+# Исключаем файл main.py из подсчета
+omit = [
+    "src/main.py"
+]
+
+[tool.coverage.report]
+# Скрываем строки, которые не нужно тестировать (например, if __name__ == '__main__':)
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.:",
+    "raise NotImplementedError"
+]
